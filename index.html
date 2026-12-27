@@ -832,7 +832,7 @@ function send(){const t=inp.value.trim();if(!t)return;inp.value='';say(t,true);/
 const nav=id=>[...document.querySelector('nav').children].forEach(x=>x.classList.toggle('on',x.id===id));
 function open2(){$('chat').classList.add('hide');d.classList.remove('hide');document.body.classList.add('ch');nav('msg');if(!M.children.length)say('Hello! 👋\nI’m your HHC Assistant.\nHow can I help you today?')}
 function close(){d.classList.add('hide');document.body.classList.remove('ch');nav('home')}
-openChat=open2;$('msg').onclick=$('wa').onclick=open2;const back0=$('cBack').onclick;$('cBack').onclick=()=>{back0&&back0();close()};
+const fbOpen=openChat;openChat=open2;$('msg').onclick=$('wa').onclick=open2;const back0=$('cBack').onclick;$('cBack').onclick=()=>{back0&&back0();close()};
 q('.bk').onclick=()=>$('home').click();
 q('.rd').onclick=()=>alert('Please call us through our Facebook page.');
 q('.in').onclick=()=>alert(db.set.notice||'Hazira Homemade Cake');
@@ -844,7 +844,7 @@ q('.bx button').onclick=()=>file.click();
 file.onchange=()=>{const f=file.files[0];if(f){say('',true,URL.createObjectURL(f));help();file.value=''}};
 mic.onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Voice typing is not supported in this browser.');const r=new R();r.lang='bn-BD';r.onresult=e=>inp.value+=e.results[0][0].transcript;r.onerror=()=>alert('Microphone not available.');r.start()};
 // Firebase chat: the old chat code sends and listens, this page only shows it
-const open0=openChat;
+const open0=fbOpen;
 openChat=(...x)=>{open0(...x);if($('chat').classList.contains('hide'))return;open2();setTimeout(()=>{if($('cText').value){inp.value=$('cText').value;$('cText').value=''}},0)};
 $('msg').onclick=$('wa').onclick=()=>mine();
 const b0=bubbles;bubbles=list=>{M.querySelectorAll('.srv').forEach(e=>e.remove());for(const m of list){say(m.t,m.from===ME,m.img);const r=M.lastElementChild;r.classList.add('srv');const t=r.querySelector('small,.tm'),v=clock(m.time);if(t)t.textContent=m.from===ME?v+' ✓✓':v}return b0(list)};
